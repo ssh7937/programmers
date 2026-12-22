@@ -1,0 +1,8 @@
+-- 코드를 입력하세요
+SELECT FACTORY_ID, FACTORY_NAME, ADDRESS
+FROM FOOD_FACTORY
+WHERE ADDRESS LIKE '강원도%'
+ORDER BY FACTORY_ID;
+
+# 특정 열(컬럼)에 특정 문자가 포함된 행을 출력
+# WHERE 컬럼명 LIKE '%문자%'
