@@ -1,0 +1,9 @@
+-- 코드를 입력하세요
+SELECT a.REST_ID, a.REST_NAME, a.FOOD_TYPE, a.FAVORITES, a.ADDRESS, ROUND(AVG(b.REVIEW_SCORE),2)
+FROM REST_INFO a, REST_REVIEW b
+WHERE a.REST_ID = b.REST_ID AND a.ADDRESS LIKE '서울%'
+GROUP BY a.REST_ID
+ORDER BY AVG(b.REVIEW_SCORE) DESC, a.FAVORITES DESC
+
+#음식 종류, 즐겨찾기수, 주소, 리뷰평균점수 (소수점 세번째 반올림), 
+#평균점수 기준 내림차순, 즐겨찾기수 내림차순
