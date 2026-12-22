@@ -1,0 +1,9 @@
+-- 코드를 입력하세요
+SELECT PT_NAME, PT_NO, GEND_CD, AGE, COALESCE(TLNO, 'NONE')
+FROM PATIENT
+WHERE AGE <= 12 AND GEND_CD = 'W'
+ORDER BY AGE DESC, PT_NAME ASC
+
+# 특정 열에서 값이 NULL인 행을 특정 값으로 대체할 때 COALESCE() 사용
+# SELECT COALESCE(TLNO, 'NONE')
+# COALESCE()은 오라클, SQL 서버 등 특정 DBMS에 관계없이 모두 사용 가능
