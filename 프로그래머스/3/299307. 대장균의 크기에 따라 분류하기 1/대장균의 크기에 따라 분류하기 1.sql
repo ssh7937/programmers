@@ -13,4 +13,4 @@ ORDER BY ID;
     WHEN 조건2 THEN 결과2
     ELSE 기본결과         
 END AS 새컬럼명       
-ELSE 생략하면 조건에 하나도 안 맞을 때 NULL이 반환됨 */
+ELSE 생략하면 WHEN 조건에 하나도 안 맞을 경우 NULL이 반환됨 */
