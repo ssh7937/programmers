@@ -1,0 +1,13 @@
+-- 코드를 작성해주세요
+SELECT ID,
+    CASE
+        WHEN PERCENT_RANK() OVER (ORDER BY SIZE_OF_COLONY DESC) <= 0.25 THEN 'CRITICAL'
+        WHEN PERCENT_RANK() OVER (ORDER BY SIZE_OF_COLONY DESC) <= 0.5 THEN 'HIGH'
+        WHEN PERCENT_RANK() OVER (ORDER BY SIZE_OF_COLONY DESC) <= 0.75 THEN 'MEDIUM'
+        WHEN PERCENT_RANK() OVER (ORDER BY SIZE_OF_COLONY DESC) <= 1 THEN 'LOW'
+    END AS COLONY_NAME
+FROM ECOLI_DATA
+ORDER BY ID;
+
+# PECENT_RANK() : 전체를 정확한 백분율로 나눔, 동점자(같은 값)가 있을 경우 같은 퍼센트 순위를 부여
+# NTILE() : 전체를 N등분으로 균등하게 나눔, 동점자도 행 개수에 맞춰 다른 그룹으로 잘릴 수 있음
