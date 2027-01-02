@@ -1,0 +1,7 @@
+-- 코드를 입력하세요
+SELECT LEFT(PRODUCT_CODE, 2) AS CATEGORY, COUNT(*) AS PRODUCTS 
+FROM PRODUCT
+GROUP BY LEFT(PRODUCT_CODE, 2)
+ORDER BY CATEGORY;
+
+# LEFT(문자열, 길이) : 문자열의 왼쪽부터 지정한 길이만큼 잘라 반환하는 함수
